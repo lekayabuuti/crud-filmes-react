@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../api";
 
 export default function Update() {
@@ -6,6 +7,8 @@ export default function Update() {
   const [registro, setRegistro] = useState(null);
   const [mensagem, setMensagem] = useState("");
   const [carregando, setCarregando] = useState(false);
+
+  const navigate = useNavigate(); // Hook para redirecionar
 
   const handleBuscar = async () => {
     if (!idBusca) {
@@ -36,11 +39,15 @@ export default function Update() {
     try {
       await api.put(`filmes/${registro.id}`, registro);
       alert(`Registro ${registro.id} atualizado com sucesso!`);
-      setRegistro(null);
+      navigate("/"); // ✅ volta pra Home após atualizar
     } catch (error) {
       alert("Erro ao atualizar o registro.");
       console.error(error);
     }
+  };
+
+  const handleCancelar = () => {
+    navigate("/"); // ✅ redireciona pra Home ao cancelar
   };
 
   return (
@@ -48,22 +55,27 @@ export default function Update() {
       <h2>Alterar Registro</h2>
 
       {!registro && (
-        <div className="form-container">
+        <div style={{ textAlign: "center" }}>
           <input
             type="number"
             placeholder="Digite o ID para buscar"
             value={idBusca}
             onChange={(e) => setIdBusca(e.target.value)}
           />
-          <button onClick={handleBuscar} disabled={carregando}>
-            {carregando ? "Buscando..." : "Buscar"}
-          </button>
+          <div className="button-group">
+            <button onClick={handleBuscar} disabled={carregando}>
+              {carregando ? "Buscando..." : "Buscar"}
+            </button>
+            <button type="button" onClick={handleCancelar}>
+              Cancelar
+            </button>
+          </div>
           {mensagem && <p className="error">{mensagem}</p>}
         </div>
       )}
 
       {registro && (
-        <form onSubmit={handleAlterar}>
+        <form onSubmit={handleAlterar} style={{ textAlign: "center" }}>
           <div>
             <p><strong>ID:</strong> {registro.id}</p>
           </div>
@@ -101,9 +113,9 @@ export default function Update() {
             />
           </div>
 
-          <div className="button-group">
+          <div className="button-group" style={{ marginTop: "20px" }}>
             <button type="submit">Confirmar Alteração</button>
-            <button type="button" onClick={() => setRegistro(null)}>
+            <button type="button" onClick={handleCancelar}>
               Cancelar
             </button>
           </div>

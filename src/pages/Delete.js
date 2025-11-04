@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../api";
 
 export default function Delete() {
@@ -6,6 +7,8 @@ export default function Delete() {
   const [registro, setRegistro] = useState(null);
   const [mensagem, setMensagem] = useState("");
   const [carregando, setCarregando] = useState(false);
+
+  const navigate = useNavigate(); // ✅ Hook para redirecionar
 
   const handleBuscar = async () => {
     if (!idBusca) {
@@ -33,6 +36,7 @@ export default function Delete() {
 
   const handleExcluir = async () => {
     if (!registro) return;
+
     const confirmar = window.confirm(
       `Tem certeza que deseja excluir o filme "${registro.nome}" (ID: ${registro.id})?`
     );
@@ -41,11 +45,15 @@ export default function Delete() {
     try {
       await api.delete(`/filmes/${registro.id}`);
       alert(`Registro ${registro.id} excluído com sucesso!`);
-      setRegistro(null);
+      navigate("/"); // ✅ Redireciona para Home após excluir
     } catch (error) {
       alert("Erro ao excluir o registro.");
       console.error(error);
     }
+  };
+
+  const handleCancelar = () => {
+    navigate("/"); // ✅ Redireciona para Home ao cancelar
   };
 
   return (
@@ -64,6 +72,9 @@ export default function Delete() {
             <button onClick={handleBuscar} disabled={carregando}>
               {carregando ? "Buscando..." : "Buscar"}
             </button>
+            <button type="button" onClick={handleCancelar}>
+              Cancelar
+            </button>
           </div>
           {mensagem && <p style={{ color: "red" }}>{mensagem}</p>}
         </div>
@@ -80,7 +91,7 @@ export default function Delete() {
             <button className="delete" onClick={handleExcluir}>
               Confirmar Exclusão
             </button>
-            <button className="cancel" onClick={() => setRegistro(null)}>
+            <button className="cancel" onClick={handleCancelar}>
               Cancelar
             </button>
           </div>

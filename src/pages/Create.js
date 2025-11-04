@@ -1,7 +1,6 @@
 import { useState } from "react";
 import api from "../api";
 import { useNavigate } from "react-router-dom";
-import "../styles.css"; // 👈 garante que o CSS global seja aplicado
 
 export default function Create() {
   const [nome, setNome] = useState("");
