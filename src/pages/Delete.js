@@ -8,7 +8,7 @@ export default function Delete() {
   const [mensagem, setMensagem] = useState("");
   const [carregando, setCarregando] = useState(false);
 
-  const navigate = useNavigate(); // ✅ Hook para redirecionar
+  const navigate = useNavigate();
 
   const handleBuscar = async () => {
     if (!idBusca) {
@@ -45,7 +45,7 @@ export default function Delete() {
     try {
       await api.delete(`/filmes/${registro.id}`);
       alert(`Registro ${registro.id} excluído com sucesso!`);
-      navigate("/"); // ✅ Redireciona para Home após excluir
+      navigate("/"); 
     } catch (error) {
       alert("Erro ao excluir o registro.");
       console.error(error);
@@ -53,7 +53,7 @@ export default function Delete() {
   };
 
   const handleCancelar = () => {
-    navigate("/"); // ✅ Redireciona para Home ao cancelar
+    navigate("/"); 
   };
 
   return (
