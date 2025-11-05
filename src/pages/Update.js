@@ -8,7 +8,7 @@ export default function Update() {
   const [mensagem, setMensagem] = useState("");
   const [carregando, setCarregando] = useState(false);
 
-  const navigate = useNavigate(); // Hook para redirecionar
+  const navigate = useNavigate(); 
 
   const handleBuscar = async () => {
     if (!idBusca) {
@@ -39,7 +39,7 @@ export default function Update() {
     try {
       await api.put(`filmes/${registro.id}`, registro);
       alert(`Registro ${registro.id} atualizado com sucesso!`);
-      navigate("/"); // ✅ volta pra Home após atualizar
+      navigate("/"); 
     } catch (error) {
       alert("Erro ao atualizar o registro.");
       console.error(error);
@@ -47,7 +47,7 @@ export default function Update() {
   };
 
   const handleCancelar = () => {
-    navigate("/"); // ✅ redireciona pra Home ao cancelar
+    navigate("/"); 
   };
 
   return (
